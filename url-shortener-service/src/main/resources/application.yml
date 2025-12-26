@@ -1,0 +1,30 @@
+management:
+  otlp:
+    tracing:
+      #endpoint: http://localhost:4318/v1/traces   # if you later run an OTEL collector
+  tracing:
+    enabled: true          # default is true, but explicit is fine
+    sampling:
+      probability: 1.0     # 1.0 = sample all requests in dev; use 0.1 in prod etc.
+server:
+    port: 8080
+spring:
+  application:
+    name: URL Shortener Service
+  datasource:
+    url: jdbc:h2:file:./data/urlshortener-db
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  flyway:
+    baseline-on-migrate: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+
